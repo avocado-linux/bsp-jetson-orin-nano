@@ -236,10 +236,12 @@ extensions:
     # tegra-firmware-rtl8822 ships. linux-firmware-rtl8822 ships rtl_bt/* and
     # rtw88/* — wrong path/format for the L4T driver.
     #
-    # Bluetooth on L4T uses NVIDIA's downstream rtk_btusb driver, which loads
+    # Bluetooth on L4T uses NVIDIA's downstream Realtek driver, which loads
     # the L4T-named BT firmware (rtl8822cu_fw, rtl8822cu_config) at top-level
     # /lib/firmware from tegra-firmware-rtl8822 above. Mainline btusb/btrtl
-    # aren't the L4T path here, so rtk-btusb is scoped to this kernel only.
+    # aren't the L4T path here, so the module is scoped to this kernel only.
+    # BSP 39.2.2 renamed it from rtk-btusb to btrtlusb, so the two blocks after
+    # this one pick the name by L4T release.
     #
     # crct10dif-ce (T10-DIF CRC, ARM64 CE) is a module only on the L4T 6.8
     # kernel; linux-yocto 6.18 doesn't ship it as a separate module.
@@ -248,8 +250,15 @@ extensions:
         tegra-nvpmodel: '*'
         nv-kernel-module-rtl8822ce: '*'
         tegra-firmware-rtl8822: '*'
-        kernel-module-rtk-btusb: '*'
         kernel-module-crct10dif-ce: '*'
+
+    'kernel->= 6.8, < 6.8.12-l4t-r39.2.2':
+      packages:
+        kernel-module-rtk-btusb: '*'
+
+    'kernel->= 6.8.12-l4t-r39.2.2, < 6.9':
+      packages:
+        kernel-module-btrtlusb: '*'
 
     # 6.18 (linux-yocto) uses the upstream rtw88 driver family for the 8822CE,
     # and ships drm-display-helper as a separate module (the L4T kernel

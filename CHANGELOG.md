@@ -48,6 +48,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which the tegraflash provisioner never reads; setting one silently flashed the
   stock file. The comments now describe what the provisioner does: replacement
   by filename, `CARRIER_LABEL`, and `CARRIER_FV_*` / `CARRIER_ENV_*` rewrites.
+- On the L4T 6.8 kernel, BSP 39.2.2 renames the Bluetooth module from
+  `rtk-btusb` to `btrtlusb`. The extension now installs the name that matches the
+  L4T release, so it resolves on both 39.2.1 and 39.2.2 feeds.
 
 ## [0.2.1]
 
